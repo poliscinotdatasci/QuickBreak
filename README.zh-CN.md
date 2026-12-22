@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/poliscinotdatasci/QuickBreak/releases/latest"><img src=".github/download-dmg.zh.svg" alt="⬇ 下载 DMG" width="250"></a>
   <br>
-  <sub>macOS 11 或更新版本 · Apple 芯片和 Intel 都可以用 · 中文和英文界面</sub>
+  <sub>Apple 芯片：macOS 11 或更新 · Intel：macOS 13 或更新 · 中文和英文界面</sub>
 </p>
 
 [English](README.md) | 中文

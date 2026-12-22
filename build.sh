@@ -10,9 +10,9 @@ APP=dist/QuickBreak.app
 rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist/tmp
 
-for arch in arm64 x86_64; do
-  swiftc -O -target $arch-apple-macos11.0 -sdk "$SDK" Sources/*.swift -o dist/tmp/QuickBreak-$arch
-done
+# Apple silicon from macOS 11. Intel from macOS 13: newer Swift toolchains no longer link Intel builds for 11 and 12.
+swiftc -O -target arm64-apple-macos11.0 -sdk "$SDK" Sources/*.swift -o dist/tmp/QuickBreak-arm64
+swiftc -O -target x86_64-apple-macos13.0 -sdk "$SDK" Sources/*.swift -o dist/tmp/QuickBreak-x86_64
 lipo -create dist/tmp/QuickBreak-arm64 dist/tmp/QuickBreak-x86_64 -output "$APP/Contents/MacOS/QuickBreak"
 
 swiftc -sdk "$SDK" scripts/icon.swift -o dist/tmp/icon
