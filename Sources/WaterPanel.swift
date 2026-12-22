@@ -11,9 +11,12 @@ final class ClosureTarget: NSObject {
 final class WaterPanel {
     private var panel: NSPanel?
     private var targets: [ClosureTarget] = []
+    private var timer: Timer?
     var isShown: Bool { return panel != nil }
 
-    func show(text: String, snoozeMin: Int, onDrink: @escaping () -> Void, onSnooze: @escaping () -> Void) {
+    /// Shows the reminder; after `seconds` it fades out by itself and calls `onTimeout`.
+    func show(text: String, snoozeMin: Int, seconds: Double, onDrink: @escaping () -> Void, onSnooze: @escaping () -> Void,
+              onTimeout: @escaping () -> Void) {
         hide()
         let size = NSSize(width: 320, height: 112)
         guard let screen = NSScreen.main else { return }
@@ -52,9 +55,22 @@ final class WaterPanel {
         p.contentView = v
         p.orderFrontRegardless()
         panel = p
+        timer = Timer.scheduledTimer(withTimeInterval: seconds, repeats: false) { [weak self, weak p] _ in
+            guard let self = self, let p = p, self.panel === p else { return }
+            NSAnimationContext.runAnimationGroup({ c in
+                c.duration = 0.8
+                p.animator().alphaValue = 0
+            }, completionHandler: {
+                guard self.panel === p else { return }
+                self.hide()
+                onTimeout()
+            })
+        }
     }
 
     func hide() {
+        timer?.invalidate()
+        timer = nil
         panel?.orderOut(nil)
         panel?.close()
         panel = nil

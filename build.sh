@@ -3,7 +3,7 @@
 # Needs only the Xcode Command Line Tools: xcode-select --install
 set -e
 cd "$(dirname "$0")"
-VERSION=0.3.0
+VERSION=0.4.0
 BUNDLE_ID=io.github.poliscinotdatasci.quickbreak
 SDK="$(xcrun --show-sdk-path)"
 APP=dist/QuickBreak.app

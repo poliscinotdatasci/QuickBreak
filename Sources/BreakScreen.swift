@@ -221,7 +221,7 @@ final class BreakController: NSObject {
         engine.stop()
         if done {
             nameLabel.stringValue = L("全部完成 ✓", "All done ✓")
-            howLabel.stringValue = L("腰、腿、肩、颈都活动过了", "Neck, shoulders, back and legs all moved")
+            howLabel.stringValue = L("全身都活动过了", "You moved from head to toe")
             progress.stringValue = " "
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { self.close(done: done) }
         } else {

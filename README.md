@@ -18,12 +18,12 @@ A Mac menu-bar app for people who sit at a computer all day. It makes you get up
 
 **Stretch breaks**
 - After 50 minutes of work, a full-screen break page opens. Time counts only while you are using the computer, and being away for 5 minutes counts as a break.
-- Each break has four moves, for the neck, shoulders, lower back and legs, and the moves rotate. Lines drawn on your body show whether you are being tracked.
+- Each break has four moves, one each for the neck, shoulders, lower back and legs, drawn at random from 17 so you rarely get the same set twice. Lines drawn on your body show whether you are being tracked.
 - The screen unlocks as soon as you finish. If you'd rather not do the moves, it unlocks by itself after 5 minutes, with no effect on your score.
 - It leaves you alone while the camera or microphone is in use (in a meeting, for example), and during its own Do Not Disturb or a macOS Focus mode.
 
 **Water**
-- It estimates from your body weight how much to drink while at the computer, and shows a small reminder in the corner. One click logs a cup.
+- It estimates from your body weight how much to drink while at the computer, and shows a small reminder in the corner. One click logs a cup. Not thirsty? Ignore it: it goes away by itself after a minute.
 
 **Work report**
 - Every 10 seconds it records the app in use. From that it works out effective hours, efficiency, focus blocks and a score out of 100, with a history of every day.
@@ -59,7 +59,7 @@ If you would rather not run a downloaded app, you can [build it yourself](#build
 
 Common options are under Settings… in the menu. The rest are in two files in the data folder (menu → Open Data Folder):
 
-- **`config.json`**: number of squats, hold times, auto-unlock time, cup size and so on. Click Reload Settings File after editing.
+- **`config.json`**: number of squats, hold times, auto-unlock time, cup size, how long the water reminder stays (`waterShowSec`) and so on. Click Reload Settings File after editing.
 - **`rules.json`**: which apps and sites count as deep work, shallow work, neutral or distraction. Reopen the report after editing.
   - `videoPenalty`: the discount for work done with a video playing, 0.6 by default. Set it to 1.0 if you like having a video on and don't want to lose points for it.
   - `companionHosts`: video sites you keep beside your work, such as `["youtube.com"]`. Clicking into one counts as work if you were working within 5 minutes of it.

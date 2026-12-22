@@ -128,8 +128,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func showWater() {
         let text = L("喝一杯水（\(cfg.cupML) ml）\n今天 \(cups) / \(cfg.cupsTarget) 杯", "Drink a cup of water (\(cfg.cupML) ml)\nToday: \(cups) / \(cfg.cupsTarget) cups")
-        water.show(text: text, snoozeMin: Int(cfg.waterSnoozeMin), onDrink: { [weak self] in self?.drink() },
-                   onSnooze: { [weak self] in self?.snoozeWater() })
+        water.show(text: text, snoozeMin: Int(cfg.waterSnoozeMin), seconds: cfg.waterShowSec,
+                   onDrink: { [weak self] in self?.drink() },
+                   onSnooze: { [weak self] in self?.snoozeWater() },
+                   onTimeout: { [weak self] in self?.skipWater() })
     }
 
     func drink() {
@@ -138,6 +140,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         water.hide()
         logEvent("water_drunk", ["ml": cfg.cupML])
         refresh()
+    }
+
+    /// Left alone: no nagging; the next reminder comes after a full interval.
+    func skipWater() {
+        waterSec = 0
+        logEvent("water_skipped")
     }
 
     func snoozeWater() {

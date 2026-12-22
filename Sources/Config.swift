@@ -51,6 +51,7 @@ struct Config {
     var cupML = 250
     var dailyWaterTargetML = Config.waterTarget(weightKg: 65)
     var waterSnoozeMin = 15.0
+    var waterShowSec = 60.0         // the water reminder goes away by itself after this
     var dailyTargetHours = 5.0      // effective hours for a full workload score
     var trackActivity = true        // sample the front app for the work report
     var trackSites = true           // also sample the browser tab's host name
@@ -87,6 +88,7 @@ struct Config {
         num("cupML") { c.cupML = max(1, Int($0)) }
         num("dailyWaterTargetML") { c.dailyWaterTargetML = Int($0) }
         num("waterSnoozeMin") { c.waterSnoozeMin = $0 }
+        num("waterShowSec") { c.waterShowSec = max(5, $0) }
         num("dailyTargetHours") { c.dailyTargetHours = $0 }
         if let v = obj["postponeWhenMicInUse"] as? Bool { c.postponeWhenMicInUse = v }
         if let v = obj["trackActivity"] as? Bool { c.trackActivity = v }
@@ -102,7 +104,7 @@ struct Config {
             "breakLockMin": breakLockMin, "squatsRequired": squatsRequired, "armsUpHoldSec": armsUpHoldSec,
             "neckHoldSec": neckHoldSec, "postponeMin": postponeMin, "postponeWhenMicInUse": postponeWhenMicInUse,
             "maxMicPostpones": maxMicPostpones, "waterIntervalMin": waterIntervalMin, "weightKg": weightKg,
-            "cupML": cupML, "dailyWaterTargetML": dailyWaterTargetML, "waterSnoozeMin": waterSnoozeMin,
+            "cupML": cupML, "dailyWaterTargetML": dailyWaterTargetML, "waterSnoozeMin": waterSnoozeMin, "waterShowSec": waterShowSec,
             "dailyTargetHours": dailyTargetHours, "trackActivity": trackActivity, "trackSites": trackSites,
             "language": language,
         ]
