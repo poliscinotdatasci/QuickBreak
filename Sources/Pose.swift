@@ -75,6 +75,19 @@ final class SkeletonView: NSView {
     }
 }
 
+/// USB cameras first, then the Mac's own. Never an iPhone or iPad (Continuity Camera) or Desk View:
+/// macOS prefers a nearby iPhone, but pose tracking works poorly with it.
+func pickCamera() -> AVCaptureDevice? {
+    var types: [AVCaptureDevice.DeviceType] = [.builtInWideAngleCamera]
+    if #available(macOS 14.0, *) { types.append(.external) } else { types.append(.externalUnknown) }
+    let all = AVCaptureDevice.DiscoverySession(deviceTypes: types, mediaType: .video, position: .unspecified).devices
+    let usable = all.filter { d in
+        let name = (d.localizedName + " " + d.modelID).lowercased()
+        return d.isConnected && !["iphone", "ipad", "continuity", "desk view"].contains { name.contains($0) }
+    }
+    return usable.first { $0.deviceType != .builtInWideAngleCamera } ?? usable.first
+}
+
 final class PoseEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "quickbreak.pose")
@@ -82,7 +95,7 @@ final class PoseEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     var onUpdate: ((PoseReading) -> Void)?
 
     func start() -> Bool {
-        guard let dev = AVCaptureDevice.default(for: .video),
+        guard let dev = pickCamera(),
               let input = try? AVCaptureDeviceInput(device: dev) else { return false }
         session.beginConfiguration()
         if session.canSetSessionPreset(.vga640x480) { session.sessionPreset = .vga640x480 }

@@ -93,6 +93,7 @@ The app and DMG are written to `dist/`. macOS asks for camera access again after
 
 ## Notes
 
+- QuickBreak uses a USB camera if one is plugged in, otherwise the Mac's own camera. It never uses an iPhone (Continuity Camera), which macOS may otherwise prefer.
 - Moves are estimated from an ordinary camera, so some will be missed or misread. When that happens, use the skip button on the break page.
 - The moves and water amounts are general suggestions, not medical advice. If you have an injury, or a move hurts, stop and ask a doctor.
 
